@@ -1,52 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="420" viewBox="0 0 1260 420" font-family="Helvetica, Arial, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
     </marker>
   </defs>
-  <rect width="960" height="330" fill="#ffffff"/>
+  <rect width="1260" height="420" fill="#ffffff"/>
+
+  <!-- Host machine -->
+  <text x="20" y="28" font-size="14" font-weight="bold" fill="#555">Host machine</text>
 
   <!-- Docker container -->
-  <rect x="190" y="40" width="580" height="250" rx="12" fill="#eef5fc" stroke="#1d63ed" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="480" y="68" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d63ed">Docker container (python:3.12-slim) · src/etl.py</text>
+  <rect x="245" y="45" width="720" height="350" rx="12" fill="#eef5fc" stroke="#1d63ed" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="605" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d63ed">Docker container: penguins-etl (python:3.12-slim) · src/etl.py</text>
 
   <!-- Input -->
-  <rect x="20" y="125" width="140" height="80" rx="8" fill="#f4f4f4" stroke="#555" stroke-width="1.5"/>
-  <text x="90" y="158" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">data/sample.csv</text>
-  <text x="90" y="180" text-anchor="middle" font-size="12" fill="#555">copied into image</text>
+  <rect x="20" y="120" width="170" height="90" rx="8" fill="#f4f4f4" stroke="#555" stroke-width="1.5"/>
+  <text x="105" y="148" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">data/sample.csv</text>
+  <text x="105" y="168" text-anchor="middle" font-size="12" fill="#555">CSV, 6 rows, 7 columns</text>
+  <text x="105" y="186" text-anchor="middle" font-size="12" fill="#555">copied into image</text>
+  <text x="105" y="202" text-anchor="middle" font-size="12" fill="#555">at build time</text>
 
   <!-- Extract -->
-  <rect x="215" y="105" width="160" height="120" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
-  <text x="295" y="135" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">extract()</text>
-  <text x="295" y="162" text-anchor="middle" font-size="12" fill="#444">pd.read_csv</text>
-  <text x="295" y="180" text-anchor="middle" font-size="12" fill="#444">raw DataFrame</text>
+  <rect x="280" y="105" width="150" height="120" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+  <text x="355" y="135" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">extract()</text>
+  <text x="355" y="162" text-anchor="middle" font-size="12" fill="#444">read CSV with</text>
+  <text x="355" y="180" text-anchor="middle" font-size="12" fill="#444">pd.read_csv</text>
 
   <!-- Transform -->
-  <rect x="400" y="105" width="160" height="120" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
-  <text x="480" y="135" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">transform()</text>
-  <text x="480" y="160" text-anchor="middle" font-size="12" fill="#444">drop missing mass</text>
-  <text x="480" y="178" text-anchor="middle" font-size="12" fill="#444">grams → kilograms</text>
-  <text x="480" y="196" text-anchor="middle" font-size="12" fill="#444">group by species,</text>
-  <text x="480" y="212" text-anchor="middle" font-size="12" fill="#444">island: mean, count</text>
+  <rect x="505" y="105" width="210" height="120" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+  <text x="610" y="135" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">transform()</text>
+  <text x="610" y="160" text-anchor="middle" font-size="12" fill="#444">1. reject rows with no</text>
+  <text x="610" y="176" text-anchor="middle" font-size="12" fill="#444">body_mass_g</text>
+  <text x="610" y="194" text-anchor="middle" font-size="12" fill="#444">2. grams → kilograms</text>
+  <text x="610" y="212" text-anchor="middle" font-size="12" fill="#444">3. mean, count by species, island</text>
 
-  <!-- Load -->
-  <rect x="585" y="105" width="160" height="120" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
-  <text x="665" y="135" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">load()</text>
-  <text x="665" y="162" text-anchor="middle" font-size="12" fill="#444">to_csv</text>
-  <text x="665" y="180" text-anchor="middle" font-size="12" fill="#444">/app/output/</text>
+  <!-- Load (file) -->
+  <rect x="790" y="105" width="150" height="120" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+  <text x="865" y="135" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">load()</text>
+  <text x="865" y="162" text-anchor="middle" font-size="12" fill="#444">write CSV to</text>
+  <text x="865" y="180" text-anchor="middle" font-size="12" fill="#444">/app/output/</text>
+
+  <!-- Load (MongoDB) -->
+  <rect x="790" y="255" width="150" height="100" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+  <text x="865" y="283" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">load_to_mongo()</text>
+  <text x="865" y="306" text-anchor="middle" font-size="12" fill="#444">replace documents</text>
+  <text x="865" y="324" text-anchor="middle" font-size="12" fill="#444">runs only if</text>
+  <text x="865" y="341" text-anchor="middle" font-size="12" fill="#444">MONGO_URI is set</text>
 
   <!-- Output on host -->
-  <rect x="800" y="125" width="140" height="80" rx="8" fill="#f4f4f4" stroke="#555" stroke-width="1.5"/>
-  <text x="870" y="158" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">output/</text>
-  <text x="870" y="180" text-anchor="middle" font-size="12" fill="#555">summary.csv (host)</text>
+  <text x="1240" y="108" text-anchor="end" font-size="12" fill="#1d63ed">bind mount: -v $(pwd)/output:/app/output</text>
+  <rect x="1050" y="120" width="190" height="90" rx="8" fill="#f4f4f4" stroke="#555" stroke-width="1.5"/>
+  <text x="1145" y="148" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">output/summary.csv</text>
+  <text x="1145" y="168" text-anchor="middle" font-size="12" fill="#555">on the host</text>
+  <text x="1145" y="186" text-anchor="middle" font-size="12" fill="#555">persists after the</text>
+  <text x="1145" y="202" text-anchor="middle" font-size="12" fill="#555">container exits</text>
 
-  <!-- Arrows -->
-  <line x1="160" y1="165" x2="213" y2="165" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="375" y1="165" x2="398" y2="165" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="560" y1="165" x2="583" y2="165" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="745" y1="165" x2="798" y2="165" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="772" y="250" text-anchor="middle" font-size="12" fill="#1d63ed">-v $(pwd)/output:/app/output</text>
+  <!-- External MongoDB -->
+  <rect x="1050" y="260" width="190" height="90" rx="8" fill="#eef8ef" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="1145" y="287" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">MongoDB (external)</text>
+  <text x="1145" y="307" text-anchor="middle" font-size="12" fill="#555">Atlas or local server</text>
+  <text x="1145" y="325" text-anchor="middle" font-size="12" fill="#555">penguins.summary</text>
+  <text x="1145" y="342" text-anchor="middle" font-size="12" fill="#555">persists after exit</text>
 
-  <!-- Tests -->
-  <text x="480" y="270" text-anchor="middle" font-size="12" fill="#444">tests/test_etl.py checks each step (python -m pytest)</text>
+  <!-- .env -->
+  <rect x="20" y="275" width="170" height="70" rx="8" fill="#f4f4f4" stroke="#555" stroke-width="1.5"/>
+  <text x="105" y="303" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">.env</text>
+  <text x="105" y="323" text-anchor="middle" font-size="12" fill="#555">MONGO_URI, MONGO_DB,</text>
+  <text x="105" y="339" text-anchor="middle" font-size="12" fill="#555">MONGO_COLLECTION</text>
+  <line x1="190" y1="310" x2="278" y2="310" stroke="#888" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="285" y="300" font-size="12" fill="#444">--env-file .env</text>
+  <text x="285" y="316" font-size="12" fill="#444">(environment variables)</text>
+
+  <!-- Arrows with labels -->
+  <line x1="190" y1="165" x2="278" y2="165" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="216" y="154" text-anchor="middle" font-size="12" fill="#222">CSV text</text>
+
+  <line x1="430" y1="165" x2="503" y2="165" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="467" y="139" text-anchor="middle" font-size="12" fill="#222">raw</text>
+  <text x="467" y="154" text-anchor="middle" font-size="12" fill="#222">DataFrame</text>
+
+  <line x1="715" y1="165" x2="788" y2="165" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="752" y="139" text-anchor="middle" font-size="12" fill="#222">summary</text>
+  <text x="752" y="154" text-anchor="middle" font-size="12" fill="#222">DataFrame</text>
+
+  <path d="M 752 165 L 752 305 L 788 305" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="940" y1="165" x2="1048" y2="165" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1007" y="139" text-anchor="middle" font-size="12" fill="#222">summary CSV</text>
+  <text x="1007" y="154" text-anchor="middle" font-size="12" fill="#222">(4 columns)</text>
+
+  <line x1="940" y1="305" x2="1048" y2="305" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1007" y="279" text-anchor="middle" font-size="12" fill="#222">documents</text>
+  <text x="1007" y="294" text-anchor="middle" font-size="12" fill="#222">(pymongo)</text>
+
+  <!-- Metrics and tests -->
+  <text x="285" y="362" font-size="12" fill="#444">main() prints run metrics: records read, rejected, written, elapsed time</text>
+  <text x="285" y="380" font-size="12" fill="#444">tests/test_etl.py checks each stage (python -m pytest -v)</text>
 </svg>

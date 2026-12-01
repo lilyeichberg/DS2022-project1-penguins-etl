@@ -1,5 +1,10 @@
 FROM python:3.12-slim
 
+# Links the GHCR package to the GitHub repository
+LABEL org.opencontainers.image.source=https://github.com/lilyeichberg/DS2022-project1-penguins-etl
+LABEL org.opencontainers.image.description="Containerized ETL pipeline for the Palmer Penguins dataset"
+LABEL org.opencontainers.image.licenses=MIT
+
 WORKDIR /app
 
 COPY requirements.txt .

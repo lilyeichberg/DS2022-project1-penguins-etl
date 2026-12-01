@@ -1,0 +1,7 @@
+species,island,bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,sex
+Adelie,Torgersen,39.1,18.7,181,3000,male
+Adelie,Torgersen,39.5,17.4,186,4000,female
+Adelie,Dream,40.3,18.0,195,3600,female
+Gentoo,Biscoe,46.1,13.2,211,5000,female
+Gentoo,Biscoe,50.0,16.3,230,5400,male
+Gentoo,Biscoe,48.7,14.1,210,,female

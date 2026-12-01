@@ -1,3 +1,6 @@
+import argparse
+import os
+
 import pandas as pd
 
 
@@ -25,8 +28,21 @@ def transform(df):
     return summary, rejected
 
 
-if __name__ == "__main__":
-    df = extract("data/penguins.csv")
+def load(summary, out_path):
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    summary.to_csv(out_path, index=False)
+
+
+def main(input_path, output_path):
+    df = extract(input_path)
     summary, rejected = transform(df)
-    print(summary)
-    print("Rejected rows:", rejected)
+    load(summary, output_path)
+    print(f"Read {len(df)} rows, rejected {rejected}, wrote {len(summary)} rows to {output_path}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Penguins ETL pipeline")
+    parser.add_argument("--input", default="data/sample.csv")
+    parser.add_argument("--output", default="output/summary.csv")
+    args = parser.parse_args()
+    main(args.input, args.output)
